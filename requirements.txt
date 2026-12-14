@@ -1,0 +1,11 @@
+# Environment that produced the deposited results:
+# Windows 11 Pro, Python 3.12, CPU only (Intel Xeon w5-3423, 32 GB RAM)
+tensorflow==2.22.0
+scikit-learn==1.10.0
+xgboost==3.4.1
+lightgbm==4.7.0
+numpy
+pandas
+scipy
+matplotlib
+joblib

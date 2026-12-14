@@ -1,0 +1,20 @@
+cff-version: 1.2.0
+message: "If you use this code or data, please cite the article below."
+title: "Garlic flash drying: thin-layer and machine-learning benchmark (code and data)"
+version: 1.0.0
+license: MIT
+authors:
+  - family-names: "El Hallaoui"
+    given-names: "Zhor"
+  # - family-names: "..."        # add the co-authors in the order of the paper
+  #   given-names: "..."
+# doi: 10.5281/zenodo.XXXXXXX    # filled in after the Zenodo release
+preferred-citation:
+  type: article
+  title: "Dual Kinetic Modeling of Garlic Flash Drying Using Thin-Layer and Machine Learning Models for Energy Efficiency Assessment"
+  journal: "Applied Soft Computing"
+  year: 2026
+  authors:
+    - family-names: "El Hallaoui"
+      given-names: "Zhor"
+  # doi: 10.1016/j.asoc.XXXX.XXXXXX   # after acceptance

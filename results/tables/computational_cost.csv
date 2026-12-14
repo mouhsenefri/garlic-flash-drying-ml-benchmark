@@ -1,0 +1,16 @@
+Model,Type,Training_time_s
+Random Forest,ML,0.71
+LightGBM,ML,0.44
+Wide–Deep,DL,127.94
+Ensemble Dense,DL,196.71
+Residual SE,DL,196.09
+Deep MLP,DL,457.13
+Regularized DL,DL,577.48
+Residual Network,DL,567.33
+Deep BN–Dropout,DL,238.99
+Gradient Boosting,ML,3.85
+Autoencoder,DL,482.16
+Attention-based,DL,836.21
+Baseline DL,DL,107.85
+Stacking Ensemble,Ensemble,1865.24
+XGBoost,ML,0.51

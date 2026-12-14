@@ -1,0 +1,16 @@
+Model,Type,Hyperparameters,Optimizer,Learning_rate,Epochs,Batch_size,Regularization,N_parameters
+Random Forest,ML,n_estimators=300; max_depth=10; random_state=42,-,-,-,-,max_depth limit,-
+XGBoost,ML,n_estimators=500; learning_rate=0.05; max_depth=6; random_state=42,-,0.05 (boosting),-,-,depth limit / shrinkage,-
+Gradient Boosting,ML,n_estimators=300; learning_rate=0.1; max_depth=5; random_state=42,-,0.1 (boosting),-,-,depth limit / shrinkage,-
+LightGBM,ML,n_estimators=500; learning_rate=0.05; max_depth=6; random_state=42,-,0.05 (boosting),-,-,depth limit / shrinkage,-
+Residual Network,DL,"2 residual blocks (64, GELU, LayerNorm)",Adam,"0.001 (ReduceLROnPlateau: factor 0.5, patience 15, min 1e-7)","300 (EarlyStopping patience=30, restore best weights)",16,None (skip connections),17281
+Baseline DL,DL,Dense 32-16-1 (ReLU),Adam,"0.001 (ReduceLROnPlateau: factor 0.5, patience 15, min 1e-7)","300 (EarlyStopping patience=30, restore best weights)",16,None,641
+Attention-based,DL,"MultiHeadAttention (4 heads, key_dim=32) + Dense 64-32",Adam,"0.001 (ReduceLROnPlateau: factor 0.5, patience 15, min 1e-7)","300 (EarlyStopping patience=30, restore best weights)",16,LayerNorm,23329
+Autoencoder,DL,Encoder 64-32-16 + regression head 32-16; loss weights 0.3/0.7,Adam,"0.001 (ReduceLROnPlateau: factor 0.5, patience 15, min 1e-7)","300 (EarlyStopping patience=30, restore best weights)",16,Bottleneck (dim=16),6675
+Deep BN–Dropout,DL,Dense 256-128-64-32-16 (ReLU),Adam,"0.001 (ReduceLROnPlateau: factor 0.5, patience 15, min 1e-7)","300 (EarlyStopping patience=30, restore best weights)",16,BatchNorm + Dropout 0.2–0.3,46465
+Wide–Deep,DL,Wide linear branch + Deep 128-64-32-16,Adam,"0.001 (ReduceLROnPlateau: factor 0.5, patience 15, min 1e-7)","300 (EarlyStopping patience=30, restore best weights)",16,BatchNorm,12035
+Ensemble Dense,DL,3 parallel paths (64-32-16 / 128-64 / 96-48-24) + fusion 64-32,Adam,"0.0005 (ReduceLROnPlateau: factor 0.5, patience 15, min 1e-7)","300 (EarlyStopping patience=30, restore best weights)",16,BatchNorm,26649
+Residual SE,DL,"4 residual SE blocks (128,128,64,64)",Adam,"0.001 (ReduceLROnPlateau: factor 0.5, patience 15, min 1e-7)","300 (EarlyStopping patience=30, restore best weights)",16,BatchNorm + SE gating,111937
+Deep MLP,DL,Dense 128-64-32-16-1 (ReLU),Adam,"0.001 (ReduceLROnPlateau: factor 0.5, patience 15, min 1e-7)","300 (EarlyStopping patience=30, restore best weights)",16,None,11265
+Regularized DL,DL,Dense 256-128-64-32-16 (ReLU),Adam,"0.001 (ReduceLROnPlateau: factor 0.5, patience 15, min 1e-7)","300 (EarlyStopping patience=30, restore best weights)",16,L2(0.001) + BatchNorm + Dropout 0.2–0.3,46465
+Stacking Ensemble,Ensemble,"Level-0: Residual Network, Gradient Boosting, Deep MLP, Attention-based, Random Forest (hyperparameters above); Level-1 meta-learner: Ridge regression, alpha=1.0",-,-,-,-,Ridge L2 (alpha=1.0),sum of base learners
